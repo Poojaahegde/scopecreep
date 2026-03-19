@@ -1,0 +1,184 @@
+{
+  "report_id": "drift-2026-02-15-abc123",
+  "date": "2026-02-15T14:30:00",
+  "scope_drift_index": 42.5,
+  "severity": "WARNING",
+  "analysis": {
+    "baseline_requirements_count": 12,
+    "current_tickets_count": 30,
+    "aligned_tickets": 20,
+    "creep_tickets": 10,
+    "creep_percentage": 33.3
+  },
+  "semantic_drift_analysis": {
+    "semantic_drift_score": 0.38,
+    "velocity_anomaly_score": 0.55,
+    "expansion_velocity_score": 0.62,
+    "priority_shift_score": 0.25
+  },
+  "detected_drift": [
+    {
+      "category": "feature_expansion",
+      "severity": "CRITICAL",
+      "description": "New AI-powered message summarization feature not in original scope",
+      "original_requirement": "Channel-based messaging with threading",
+      "detected_change": "AI-powered message summarization using GPT-4",
+      "similarity_score": 0.35,
+      "recommendation": "Defer to v2.0 post-launch. Implement simple search as MVP alternative.",
+      "impact": "8 story points, 1 sprint of engineering effort"
+    },
+    {
+      "category": "gold_plating",
+      "severity": "WARNING",
+      "description": "File version comparison is over-engineered with advanced features",
+      "original_requirement": "File sharing with version history and rollback capability",
+      "detected_change": "Side-by-side diff viewer, conflict resolution UI, merge visualization",
+      "similarity_score": 0.52,
+      "recommendation": "Reduce scope: Implement simple rollback only; defer diff UI and conflict resolution to v2.0",
+      "impact": "Reduces effort from 13 sp to 5 sp (save 8 points)"
+    },
+    {
+      "category": "feature_expansion",
+      "severity": "WARNING",
+      "description": "Message reactions/emoji picker feature not in original PRD",
+      "original_requirement": "Channel-based messaging with threading",
+      "detected_change": "Add emoji reactions, emoji picker, reaction counters",
+      "similarity_score": 0.42,
+      "recommendation": "Nice-to-have; defer to v2.0 or launch window. Not critical for MVP.",
+      "impact": "5 story points"
+    },
+    {
+      "category": "technical_scope_increase",
+      "severity": "CRITICAL",
+      "description": "Multi-region deployment infrastructure not in original MVP scope",
+      "original_requirement": "Rate limiting and DDoS protection on API endpoints",
+      "detected_change": "Multi-region deployment (US, EU, APAC), database replication, failover infrastructure",
+      "similarity_score": 0.28,
+      "recommendation": "MAJOR DESCOPE: Move to post-launch. Use single-region with manual failover for MVP. This alone adds 21 story points.",
+      "impact": "21 story points, 2+ sprints of infrastructure work"
+    },
+    {
+      "category": "feature_expansion",
+      "severity": "WARNING",
+      "description": "Mobile native apps (iOS, Android) added to scope",
+      "original_requirement": "Mobile-responsive design for web client (desktop and tablet)",
+      "detected_change": "Separate native iOS and Android apps with feature parity",
+      "similarity_score": 0.15,
+      "recommendation": "DESCOPE ENTIRELY: Mobile apps are out of scope. Web-responsive is MVP. Native apps are 110+ sp (v2.0 initiative).",
+      "impact": "110 story points, 3+ months of development"
+    },
+    {
+      "category": "feature_expansion",
+      "severity": "INFO",
+      "description": "Dark mode theme added to feature list",
+      "original_requirement": "Mobile-responsive design for web client",
+      "detected_change": "Dark mode CSS implementation, system preference detection",
+      "similarity_score": 0.38,
+      "recommendation": "Nice-to-have; defer to v1.1 or remove. Low user impact for MVP.",
+      "impact": "5 story points"
+    }
+  ],
+  "velocity_anomaly": {
+    "baseline_velocity": 40.0,
+    "recent_velocity": 54.0,
+    "anomaly_percentage": 35.0,
+    "sprints_analyzed": 4,
+    "trend": "INCREASING (unsustainable)",
+    "root_cause_hypothesis": "Velocity inflation driven by scope creep. Team overcommitted. Indicates estimation has become optimistic."
+  },
+  "timeline_impact": {
+    "original_estimate_sprints": 12,
+    "original_estimate_days": 120,
+    "revised_estimate_sprints": 19,
+    "revised_estimate_days": 190,
+    "slippage_days": 70,
+    "confidence": 0.82,
+    "scenario_analysis": {
+      "if_no_action": {
+        "timeline": "19+ sprints (190+ days)",
+        "risk": "HIGH - unsustainable velocity will eventually collapse, burnout imminent"
+      },
+      "if_scope_freeze": {
+        "timeline": "12-13 sprints (120-130 days)",
+        "risk": "LOW - back to original plan, team sustainable"
+      },
+      "if_defer_major_items": {
+        "timeline": "14-15 sprints (140-150 days)",
+        "risk": "MEDIUM - defer mobile + multi-region, keeps other features"
+      }
+    }
+  },
+  "risk_assessment": {
+    "team_burnout_risk": "HIGH",
+    "burnout_timeline": "2-3 sprints at current pace before team collapse",
+    "quality_risk": "HIGH - speed-driven development introduces bugs",
+    "timeline_confidence": "MEDIUM - if creep continues, estimates become meaningless",
+    "stakeholder_satisfaction": "LOW - scope keeps expanding but delivery date recedes"
+  },
+  "root_cause_analysis": {
+    "primary_sources": [
+      "Mobile apps (iOS, Android) added by VP Product without scope review",
+      "Multi-region deployment pushed by VP Eng without PM coordination",
+      "AI features (message summarization, smart replies) added via engineering tech exploration",
+      "Scope gate missing: No PM approval process for scope-altering tickets"
+    ],
+    "process_failures": [
+      "No weekly scope review process",
+      "No clear definition of MVP vs. future roadmap",
+      "Estimation includes speculative 'nice-to-haves'",
+      "Lack of scope freeze decision by leadership"
+    ]
+  },
+  "recommendations": [
+    {
+      "priority": 1,
+      "action": "IMPLEMENT IMMEDIATE SCOPE FREEZE: No new features until MVP ships. Existing creep items (mobile, multi-region) must be descoped or deferred.",
+      "owner": "VP Engineering + VP Product",
+      "estimated_impact": "Prevent 70+ day timeline slip; stabilize team morale",
+      "timeline": "Decision required TODAY"
+    },
+    {
+      "priority": 2,
+      "action": "DEFER MOBILE APPS: iOS and Android are 110 sp out of scope. Keep web-responsive MVP. Native apps = v2.0 initiative (4-6 weeks post-launch).",
+      "owner": "Product Manager",
+      "estimated_impact": "Save 110 sp (3 months development)",
+      "timeline": "Announce in next standup"
+    },
+    {
+      "priority": 3,
+      "action": "DESCOPE MULTI-REGION INFRASTRUCTURE: Use single US-East region + manual failover for MVP. Multi-region = post-launch ops initiative.",
+      "owner": "VP Engineering",
+      "estimated_impact": "Save 21 sp (2 weeks infrastructure work)",
+      "timeline": "Update infrastructure roadmap"
+    },
+    {
+      "priority": 4,
+      "action": "DEFER AI FEATURES: Message summarization and smart replies are 21 sp of optional gold-plating. Implement simple search as MVP alternative.",
+      "owner": "Product Manager + Engineering Lead",
+      "estimated_impact": "Save 21 sp (2 weeks)",
+      "timeline": "Move tickets to v2.0 backlog"
+    },
+    {
+      "priority": 5,
+      "action": "SIMPLIFY FILE VERSIONING: Remove side-by-side diff and conflict resolution UIs. Keep simple rollback. Can add advanced merge tools post-launch.",
+      "owner": "Product Manager + Engineering Lead",
+      "estimated_impact": "Save 8 sp (1 week)",
+      "timeline": "Update acceptance criteria on JIRA-203"
+    },
+    {
+      "priority": 6,
+      "action": "ESTABLISH SCOPE GATE PROCESS: Going forward, any new feature must be approved by PM + VP Eng. Blocks scope-altering PRs until approval.",
+      "owner": "VP Engineering",
+      "estimated_impact": "Prevent future scope creep (5-10% per cycle)",
+      "timeline": "Define process this week"
+    },
+    {
+      "priority": 7,
+      "action": "RESET TIMELINE ESTIMATES: Current velocity is unsustainable. Revise estimates to 14-15 sprints assuming aggressive but realistic scope freeze.",
+      "owner": "Scrum Master",
+      "estimated_impact": "Improve forecast accuracy, rebuild stakeholder trust",
+      "timeline": "Recalculate tomorrow"
+    }
+  ],
+  "executive_summary": "Scope has expanded 83% (12 → 22 requirements). Projected timeline slip: 70 days (120 → 190 days). Root cause: No scope governance; mobile apps, multi-region infra, and AI features added without MVP review. Immediate action: Scope freeze decision. Defer mobile apps (110 sp), multi-region deployment (21 sp), and AI features (21 sp). This returns project to 14-15 sprint estimate and sustainable team velocity. Without intervention, team will burnout in 2-3 sprints."
+}

@@ -1,0 +1,126 @@
+{
+  "timeline_id": "timeline-2026-02-15",
+  "project": "Team Collaboration Platform",
+  "baseline_date": "2026-01-01T00:00:00",
+  "baseline_scope": 12,
+  "data": [
+    {
+      "sprint": "Sprint 4",
+      "date": "2026-01-15T00:00:00",
+      "requirement_count": 12,
+      "new_additions": 0,
+      "removals": 0,
+      "scope_drift_index": 0.0,
+      "status": "On track",
+      "added_features": [],
+      "alert_triggered": false
+    },
+    {
+      "sprint": "Sprint 5",
+      "date": "2026-01-29T00:00:00",
+      "requirement_count": 14,
+      "new_additions": 2,
+      "removals": 0,
+      "scope_drift_index": 8.2,
+      "status": "Minor drift",
+      "added_features": [
+        "Message reactions (JIRA-206)",
+        "Custom notification preferences (JIRA-207)"
+      ],
+      "alert_triggered": false
+    },
+    {
+      "sprint": "Sprint 6",
+      "date": "2026-02-12T00:00:00",
+      "requirement_count": 17,
+      "new_additions": 3,
+      "removals": 0,
+      "scope_drift_index": 18.3,
+      "status": "Moderate drift",
+      "added_features": [
+        "Dark mode theme (JIRA-208)",
+        "Smart reply suggestions (JIRA-202)",
+        "AI message summarization (JIRA-201)"
+      ],
+      "alert_triggered": false
+    },
+    {
+      "sprint": "Sprint 7",
+      "date": "2026-02-26T00:00:00",
+      "requirement_count": 22,
+      "new_additions": 5,
+      "removals": 0,
+      "scope_drift_index": 32.1,
+      "status": "Warning - scope creep detected",
+      "added_features": [
+        "Side-by-side file version comparison (JIRA-203)",
+        "Conflict resolution UI (JIRA-204)",
+        "Multi-region deployment infrastructure (JIRA-205)",
+        "iOS native app (JIRA-209)",
+        "Android native app (JIRA-210)"
+      ],
+      "alert_triggered": true
+    }
+  ],
+  "summary": {
+    "baseline_scope": 12,
+    "current_scope": 22,
+    "total_additions": 10,
+    "total_removals": 0,
+    "scope_growth_percentage": 83.3,
+    "growth_sprints": 4,
+    "average_additions_per_sprint": 2.5,
+    "trend": "Accelerating creep (0% → 8% → 18% → 32% in 4 sprints)",
+    "unsustainability_risk": "HIGH - At current rate (2.5 additions/sprint), scope will have grown 150% by launch",
+    "recommendation": "Implement scope freeze immediately. Defer 8+ features to v2.0."
+  },
+  "detailed_growth_analysis": {
+    "sprint_4_to_5": {
+      "additions": 2,
+      "total_points": 10,
+      "driver": "Engagement features (reactions, notifications) added organically"
+    },
+    "sprint_5_to_6": {
+      "additions": 3,
+      "total_points": 26,
+      "driver": "AI features and theme options added via engineering innovation"
+    },
+    "sprint_6_to_7": {
+      "additions": 5,
+      "total_points": 110,
+      "driver": "Major scope additions: Mobile apps (110 sp) and multi-region infrastructure (21 sp)"
+    }
+  },
+  "risk_escalation": {
+    "sprint_4": {
+      "risk_level": "GREEN",
+      "narrative": "On baseline. No drift detected."
+    },
+    "sprint_5": {
+      "risk_level": "YELLOW",
+      "narrative": "First scope creep: 2 engagement features (+8%). Not critical, but should be monitored."
+    },
+    "sprint_6": {
+      "risk_level": "ORANGE",
+      "narrative": "Creep accelerates: AI features (+18%). Team beginning to take on more work than baseline. Recommend scope review meeting."
+    },
+    "sprint_7": {
+      "risk_level": "RED",
+      "narrative": "CRITICAL: Mobile apps and multi-region infrastructure added (110 + 21 sp). Scope has nearly doubled. Immediate scope freeze required."
+    }
+  },
+  "what_went_wrong": [
+    "No scope governance process: Features were added without PM review",
+    "Unclear MVP definition: Team interpreted 'nice-to-have' as 'should do before launch'",
+    "No weekly scope reviews: Drift compounded undetected for 4 sprints",
+    "Weak story estimation: Estimates didn't account for creep multiplier effect",
+    "Leadership not engaged: VP Product and VP Eng didn't align on MVP boundaries"
+  ],
+  "prevention_recommendations": [
+    "Weekly 30-min scope review: PM, Eng Lead, Scrum Master. Flag any new features immediately.",
+    "Scope freeze gate: After kickoff, require VP-level approval for any scope change.",
+    "Visible roadmap: Post MVP scope vs. v2.0 roadmap in Jira and repeat weekly.",
+    "Velocity tracking: Measure if velocity increases correlate with scope additions; call out unsustainable patterns.",
+    "Retro question: Every sprint retro, ask 'Did scope shift this sprint? If yes, why? How do we prevent next time?'"
+  ]
+}
